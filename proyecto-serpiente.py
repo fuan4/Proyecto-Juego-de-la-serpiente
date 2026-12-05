@@ -1,62 +1,79 @@
+
 import pygame
 import random
 
-Game_on = True  # para que el juego siga corriendo
-
-Tamaño = 20  # tamaño de pixeles de la serpiente
-
-Comida = (random.randrange(0, 700, Tamaño), random.randrange(0, 400, Tamaño))  # posición de la comida
+Game_on = True #para que el juego siga corriendo
+Tamaño = 20 #tamaño de pixeles de la serpiente
 
 pygame.init()
 
-screen = pygame.display.set_mode((700, 400))  # el tamaño de la pantalla
+screen = pygame.display.set_mode((700, 400))
 
-reloj = pygame.time.Clock()  # para controlar los fps
+reloj = pygame.time.Clock()
 
-serpiente = [(340, 200)]
+serpiente = [(340, 200)] #posicion inicial de la serpiente
+direccion = (Tamaño, 0) #direccion inicial
 
-direccion = (Tamaño, 0)  # la dirección inicial de la serpiente
+Comida = (
+    random.randrange(0, 700, Tamaño),
+    random.randrange(0, 400, Tamaño)
+) #genera la comida aleatoriamente
 
-while Game_on:  # para mantener el juego corriendo
+while Game_on:
 
     for event in pygame.event.get():
 
         if event.type == pygame.QUIT:
-            Game_on = False  # hasta que se cierre la ventana
+            Game_on = False
 
-        if event.type == pygame.KEYDOWN:  # para el movimiento de la serpiente y lee las flechas del teclado
+        if event.type == pygame.KEYDOWN:
 
+            #controla el movimiento de la serpiente
             if event.key == pygame.K_UP and direccion != (0, Tamaño):
                 direccion = (0, -Tamaño)
 
-            if event.key == pygame.K_DOWN and direccion != (0, -Tamaño):
+            elif event.key == pygame.K_DOWN and direccion != (0, -Tamaño):
                 direccion = (0, Tamaño)
 
-            if event.key == pygame.K_LEFT and direccion != (Tamaño, 0):
+            elif event.key == pygame.K_LEFT and direccion != (Tamaño, 0):
                 direccion = (-Tamaño, 0)
 
-            if event.key == pygame.K_RIGHT and direccion != (-Tamaño, 0):
+            elif event.key == pygame.K_RIGHT and direccion != (-Tamaño, 0):
                 direccion = (Tamaño, 0)
 
-    # movimiento de la serpiente
-    cabeza = serpiente[0]
-
-    x = cabeza[0] + direccion[0]
-    y = cabeza[1] + direccion[1]
-
-    serpiente.insert(0, (x, y))
-    serpiente.pop()
-
-    # dibujar los elementos
     screen.fill((20, 20, 20))
 
-    pygame.draw.rect(screen, (255, 0, 0), (Comida[0], Comida[1], Tamaño, Tamaño))  # dibuja la comida
+    cabeza = (
+        serpiente[0][0] + direccion[0],
+        serpiente[0][1] + direccion[1]
+    ) #calcula la nueva posicion de la cabeza
 
-    for segmento in serpiente:
-        pygame.draw.rect(screen, (50, 150, 255), (segmento[0], segmento[1], Tamaño, Tamaño))  # dibuja la serpiente
+    serpiente.insert(0, cabeza) #añade la nueva cabeza
 
-    pygame.display.flip()
+    if cabeza == Comida: #comprueba si la serpiente come
 
-    reloj.tick(10)  # para que el juego corra a 10 ticks por segundo
+        Comida = (
+            random.randrange(0, 700, Tamaño),
+            random.randrange(0, 400, Tamaño)
+        ) #genera una nueva comida
+
+    else:
+        serpiente.pop() #elimina la ultima parte si no come
+
+    pygame.draw.rect(
+        screen,
+        (255, 0, 0),
+        (Comida[0], Comida[1], Tamaño, Tamaño)
+    ) #dibuja la comida
+
+    for parte in serpiente:
+        pygame.draw.rect(
+            screen,
+            (50, 150, 255),
+            (parte[0], parte[1], Tamaño, Tamaño)
+        ) #dibuja la serpiente
+
+    pygame.display.update()
+    reloj.tick(10)
 
 pygame.quit()
