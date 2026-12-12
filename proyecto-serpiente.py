@@ -28,7 +28,7 @@ msj_movimento=texto.render("Para moverse ↑ ↓ → ← o W A S D",True,(255,25
 
 mnsjlose=texto.render("Perdiste :(",True,(255,255,255))
 
-msj_victoria=texto.render("¡¡¡ GANASTE !!!",True,(255,255,255))
+msj_victoria=texto.render("¡¡¡ GANASTE !!!",True,(255,255,255)) 
 
 msj_opciones=texto.render("R para reiniciar\ ESC para salir",True,(0,200,200))
 
@@ -78,6 +78,7 @@ while Game_on: #para mantener el juego corriendo
         if event.type == pygame.KEYDOWN: #para el movimiento de la serpiente y lee las flechas del teclado
             if (perder==True or ganar== True) and event.key == pygame.K_ESCAPE:
                 Game_on= False
+           
             if (perder == True or ganar == True) and event.key == pygame.K_r: #reiniciar con la tecla R 
                 perder= False
                 ganar=False
@@ -126,7 +127,7 @@ while Game_on: #para mantener el juego corriendo
 
         if x<0 or x>700-Tamaño or y<0 or y>400-Tamaño or (x,y) in serpiente: # para los limites del juego
             perder=True
-
+    
         else:
             serpiente.insert(0, (x, y))
 
@@ -148,7 +149,7 @@ while Game_on: #para mantener el juego corriendo
     screen.fill((20, 20, 20)) 
 
     marcador_record=texto.render("Puntaje más alto: "+str(Record),True,(255,255,0)) # dibuja el record en la pantalla
-    screen.blit(marcador_record, (550,10))
+    screen.blit(marcador_record, (540,10))
 
     marcador_puntuacion=texto.render("Puntuacion: "+str(Puntuacion),True,(255,255,255)) #dibuja la puntuación en la pantalla
     screen.blit(marcador_puntuacion, (10,10))
@@ -163,13 +164,14 @@ while Game_on: #para mantener el juego corriendo
         screen.blit(mensaje, posicion_mensaje)
         screen.blit(Titulo, posicion_Titulo ) 
         screen.blit(msj_movimento,posicion_msjmove)
-
         screen.blit(facil,posfacil)
         screen.blit(normal,posnormal)
         screen.blit(dificil,posdificil)
+    
     if perder == True:
         screen.blit(mnsjlose, posicion_mnsjlose)
         screen.blit(msj_opciones,posopciones)
+    
     if ganar==True:
         screen.blit(msj_victoria,posvictoria)
         screen.blit(msj_opciones,posopciones)
