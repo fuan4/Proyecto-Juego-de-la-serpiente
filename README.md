@@ -1,3 +1,4 @@
+(¡¡¡ VIDEO DEMOSTRATIVO !!!) https://mailinternacionaledu-my.sharepoint.com/:v:/r/personal/jubravomo_uide_edu_ec/_layouts/15/stream.aspx?id=%2Fpersonal%2Fjubravomo_uide_edu_ec%2FDocuments%2FVIDEO%20JUEGO%20DE%20LA%20SERPIENTE%2FJUEGO%20COMPLETO%20VIDEO.mov&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&share=cQr2FY_Iyvo_QLPVdOVIADi-EgUBxEUw-XEfsVk86WpBkpuM5g
 JUEGO DE LA SERPIENTE
 BRAVO MOLINA JUAN CARLOS
 Version de python 3.14.3
